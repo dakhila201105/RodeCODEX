@@ -1,0 +1,529 @@
+
+/* Reset and Base */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background: transparent; /* Changed from #000 to transparent */
+}
+
+/* Fullscreen background video - ALWAYS VISIBLE */
+#background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 1;
+}
+
+/* Utility Hidden class */
+.hidden {
+  display: none !important;
+}
+
+/* ===== WELCOME SCREEN ===== */
+#welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  z-index: 1;
+  background: transparent; /* Fully transparent */
+}
+
+#welcome-screen h1 {
+  font-size: 3.5rem;
+  text-shadow: 0 0 20px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px 40px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+}
+
+#welcome-screen p {
+  font-size: 1.3rem;
+  text-shadow: 0 0 15px rgba(0,0,0,0.9);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 30px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== MODAL (Login/Register) ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5); /* Light overlay */
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 25px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: popIn 0.3s ease-in-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+.modal button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal button:hover {
+  background: #0056b3;
+}
+
+.toggle {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.toggle a {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ===== MAIN CONTENT ===== */
+#main-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: transparent; /* Transparent background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  background: rgba(0, 0, 0, 0.4); /* Light transparent background */
+  padding: 25px 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  max-width: 800px;
+  width: 100%;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  text-shadow: 0 0 15px rgba(0,0,0,1);
+}
+
+header h2 {
+  font-size: 1.4rem;
+  margin: 5px 0;
+  text-shadow: 0 0 10px rgba(0,0,0,1);
+}
+
+header p {
+  font-size: 1rem;
+  margin: 5px 0;
+  opacity: 0.95;
+  text-shadow: 0 0 10px rgba(0,0,0,1);
+}
+
+/* Container */
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px rgba(0,0,0,1), 0 0 30px rgba(0,0,0,0.8);
+  background: rgba(0, 0, 0, 0.3); /* Very light background */
+  padding: 15px 25px;
+  border-radius: 12px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== CARDS ===== */
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(30, 30, 30, 0.6); /* More transparent */
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.3s;
+  overflow: hidden;
+  width: 130px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.card img {
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+}
+
+.card p, .card h3 {
+  margin: 10px 5px;
+  color: #fff;
+  font-size: 0.9rem;
+  text-shadow: 0 0 8px rgba(0,0,0,0.9);
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  border-color: #00ffcc;
+  box-shadow: 0px 6px 25px rgba(0, 255, 204, 0.6);
+  background: rgba(30, 30, 30, 0.8);
+}
+
+.card.selected {
+  border-color: #ffcc00;
+  box-shadow: 0px 6px 30px rgba(255, 204, 0, 0.9);
+  background: rgba(30, 30, 30, 0.85);
+  transform: scale(1.05);
+}
+
+/* ===== TAGS FOR LEVELS ===== */
+.tag {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: white;
+  display: inline-block;
+  margin: 5px 0;
+  font-weight: 700;
+  text-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+.tag.easy { background: green; }
+.tag.medium { background: orange; }
+.tag.hard { background: red; }
+.tag.chill { background: blue; }
+
+/* ===== CONFIRMATION BOX ===== */
+.confirmation-box {
+  margin-top: 40px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.confirmation-box h3 {
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(0,0,0,1);
+  font-size: 1.3rem;
+}
+
+.confirmation-box button {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 12px;
+  background-color: #00ffcc;
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 255, 204, 0.4);
+}
+
+.confirmation-box button:hover {
+  background-color: #ffcc00;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.6);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ensure video is always visible and content is above it */
+#main-content, header, .container, .card, section, .confirmation-box {
+  position: relative;
+  z-index: 1;
+}
+* Button group for confirmation box */
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.confirmation-box .btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.confirmation-box .btn-primary {
+  background: linear-gradient(135deg, #00ffcc, #00cc99);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(0, 255, 204, 0.4);
+}
+
+.confirmation-box .btn-primary:hover {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.6);
+}
+
+.confirmation-box .btn-secondary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.confirmation-box .btn-secondary:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+}
+
+.confirmation-box .btn:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   QUIZ MODAL STYLES
+   ============================================ */
+
+.quiz-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(15px);
+  animation: fadeInModal 0.3s ease-out;
+}
+
+.quiz-modal.hidden {
+  display: none;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.quiz-modal-content {
+  position: relative;
+  width: 96%;
+  height: 96%;
+  max-width: 1600px;
+  max-height: 95vh;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+  animation: modalSlideUp 0.4s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: scale(0.95) translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.quiz-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+  line-height: 1;
+}
+
+.quiz-close-btn:hover {
+  background: linear-gradient(135deg, #ff0000, #990000);
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 6px 25px rgba(255, 0, 0, 0.6);
+}
+
+.quiz-close-btn:active {
+  transform: scale(1.05) rotate(90deg);
+}
+
+#quizFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Button group styling for confirmation box */
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.confirmation-box .btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.confirmation-box .btn-primary {
+  background: linear-gradient(135deg, #00ffcc, #00cc99);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(0, 255, 204, 0.4);
+}
+
+.confirmation-box .btn-primary:hover {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.6);
+}
+
+.confirmation-box .btn-secondary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.confirmation-box .btn-secondary:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+}
+
+.confirmation-box .btn:active {
+  transform: scale(0.98);
+}

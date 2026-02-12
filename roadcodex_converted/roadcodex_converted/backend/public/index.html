@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadCODEX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Fullscreen background video -->
+  <video autoplay muted loop playsinline id="background-video">
+    <source src="background.mp4" type="video/mp4">
+    Your browser doesn't support HTML5 video.
+  </video>
+
+  <!-- Welcome Screen -->
+  <div id="welcome-screen">
+    <h1>🚦 RoadCODEX 🚗</h1>
+    <p>Click anywhere to start</p>
+  </div>
+
+  <!-- Auth Modal (login/register) hidden initially -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <div id="loginForm">
+        <h2>Login</h2>
+        <input type="text" id="loginUser" placeholder="Email or Username">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button id="loginBtn">Login</button>
+        <div class="toggle">
+          Don't have an account? <a id="goRegister">Register</a>
+        </div>
+      </div>
+      <div id="registerForm" class="hidden">
+        <h2>Register</h2>
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="text" id="regUsername" placeholder="Username">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="number" id="regAge" placeholder="Age">
+        <input type="password" id="regPassword" placeholder="Password">
+        <button id="registerBtn">Register</button>
+        <div class="toggle">
+          Already have an account? <a id="goLogin">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main content (vehicle & level selection) hidden initially -->
+  <div id="main-content" class="hidden">
+    <header>
+      <h1>RoadCODEX</h1>
+      <h2>The Code Behind Every Turn</h2>
+      <p>Choose your car, master different levels, and discover the rider</p>
+    </header>
+    <div class="container">
+      <section>
+        <h2>Choose Your Vehicle</h2>
+        <div class="flex" id="vehicle-section">
+          <div class="card" data-vehicle="Fury Car">
+            <img src="https://images.squarespace-cdn.com/content/v1/6598c8e83ff0af0197ff19f9/1709361592073-3NVJFIX9TJTEKS2KVEAQ/1958-Plymouth-Fury-Christine_0014_15.jpg" alt="Truck">
+            <p><b>Fury Car</b></p>
+          </div>
+          <div class="card" data-vehicle="Lagoon Car">
+            <img src="https://cache2.arabwheels.ae/system/car_generation_pictures/26037/original/Cover.?1729747160" alt="Lagoon Car">
+            <p><b>Lagoon Car</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Select Your Level</h2>
+        <div class="flex" id="level-section">
+          <div class="card" data-level="Beginner">
+            <h3>Beginner</h3>
+            <span class="tag easy">Easy</span>
+            <p>Parking & basics</p>
+          </div>
+          <div class="card" data-level="Intermediate">
+            <h3>Intermediate</h3>
+            <span class="tag medium">Medium</span>
+            <p>City traffic</p>
+          </div>
+          <div class="card" data-level="Advanced">
+            <h3>Advanced</h3>
+            <span class="tag hard">Hard</span>
+            <p>Highway & night</p>
+          </div>
+          <div class="card" data-level="Free Drive">
+            <h3>Free Drive</h3>
+            <span class="tag chill">Chill</span>
+            <p>Explore freely</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="confirmation-box hidden" id="confirmation-box">
+        <h3 id="confirmation-text"></h3>
+        <div class="button-group">
+          <button id="startGameBtn" class="btn btn-primary">✅ Start Game</button>
+          <button id="testSenseBtn" class="btn btn-secondary">🧠 Test Your Sense</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== QUIZ MODAL (ADD THIS) ========== -->
+  <div id="quizModal" class="quiz-modal hidden">
+    <div class="quiz-modal-content">
+      <button class="quiz-close-btn" onclick="closeQuizModal()">✕</button>
+      <iframe id="quizFrame" src="" frameborder="0"></iframe>
+    </div>
+  </div>
+  <!-- ========================================== -->
+   
+
+  <script src="script.js"></script>
+</body>
+</html>
